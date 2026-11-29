@@ -1,33 +1,44 @@
 package tn.esprit.autoloc.service;
+
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
-import org.springframework.stereotype.Service;
+
 import java.util.List;
 
-@Service  
+@Service
 @AllArgsConstructor
 public class VehiculeServiceImpl implements VehiculeService {
 
     private final EquipementRepository equipementRepository;
-    VehiculeRepository vehiculeRepository;
+    private final VehiculeRepository vehiculeRepository;
+    private final VehiculeValidator vehiculeValidator;
+    private final JournalisationService journalisationService;
 
-    public List<Vehicule> retrieveAllVehicules  () {
-    return vehiculeRepository.findAll();
+    @Override
+    public List<Vehicule> retrieveAllVehicules() {
+        return vehiculeRepository.findAll();
     }
-    public Vehicule retrieveVehicule(Long vehiculeId) {  
-    return vehiculeRepository.findById(vehiculeId).get();
+    @Override
+    public Vehicule retrieveVehicule(Long vehiculeId) {
+        return vehiculeRepository.findById(vehiculeId).get();
     }
-    public Vehicule addVehicule(Vehicule c) {  
-    return vehiculeRepository.save(c);
+    @Override
+    public Vehicule addVehicule(Vehicule c) {
+        vehiculeValidator.valider(c);
+        journalisationService.journaliser("Demande d'ajout du vehicule");
+        return vehiculeRepository.save(c);
     }
-    public void removeVehicule(Long vehiculeId) {  
-    vehiculeRepository.deleteById(vehiculeId);
+    @Override
+    public void removeVehicule(Long vehiculeId) {
+        vehiculeRepository.deleteById(vehiculeId);
     }
+    @Override
     public Vehicule modifyVehicule(Vehicule vehicule) {
-    return vehiculeRepository.save(vehicule);
+        return vehiculeRepository.save(vehicule);
     }
 
 
