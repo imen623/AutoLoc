@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import java.util.*;
+import java.math.BigDecimal;
 
 
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
@@ -32,29 +33,29 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     long countByMarque(String marque);
 
     //9. Véhicules dont le tarif est supérieur à une valeur
-    List<Vehicule> findByTarifGreaterThan(Double valeur);
+    List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal valeur);
 
     //10. Véhicules dont le tarif est inférieur à une valeur
-    List<Vehicule> findByTarifLessThan(Double valeur);
+    List<Vehicule> findByTarifJournalierLessThan(BigDecimal valeur);
 
     //11. Véhicules dont le tarif est supérieur ou égal à une valeur
-    List<Vehicule> findByTarifGreaterThanOrEqual(Double valeur);
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal valeur);
 
     //12. Véhicules dont le tarif est compris entre deux valeurs
-    List<Vehicule> findByTarifBetween(Double min, Double max);
+    List<Vehicule> findByTarifJournalierBetween(BigDecimal min, BigDecimal max);
 
     //13. Véhicules triés par tarif croissant
-    List<Vehicule> findByOrderByTarifAsc();
+    List<Vehicule> findByOrderByTarifJournalierAsc();
 
     //14. Véhicules triés par tarif décroissant
-    List<Vehicule> findByOrderByTarifDesc();
+    List<Vehicule> findByOrderByTarifJournalierDesc();
 
     //15. Véhicules d'une marque triés par tarif croissant
-    List<Vehicule> findByMarqueOrderByTarifAsc(String marque);
+    List<Vehicule> findByMarqueOrderByTarifJournalierAsc(String marque);
 
     //16. Véhicules d'une marque dont le tarif dépasse une valeur
-    List<Vehicule> findByMarqueByTarifGreaterThan(String marque, Double valeur);
-
+    List<Vehicule> findByMarqueAndTarifJournalierGreaterThan(
+            String marque, BigDecimal tarif);
     //17. Véhicules d'une marque OU d'un modèle
     List<Vehicule> findByMarqueOrModele(String marque, String modele);
 
@@ -68,10 +69,10 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByStatut(StatutVehicule statut);
 
     //21. Véhicules DISPONIBLES triés par tarif croissant
-    List<Vehicule> findByStatutOrderByTarifAsc(StatutVehicule statut);
+    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
 
     //22. Véhicules appartenant à une agence
-    List<Vehicule> findByAgenceId(Long agenceId);
+    List<Vehicule> findByAgence_IdAgence(Long agenceId);
 
     //23. Véhicules appartenant à une agence d'une ville donnée
     List<Vehicule> findByAgenceVille(String ville);
@@ -82,7 +83,7 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByAgenceNomContaining(String valeur);
 
     //25. Véhicules d'une agence et d'une marque données
-    List<Vehicule> findByAgenceIdAndMarque(Long agenceId, String marque);
+    List<Vehicule> findByAgence_IdAgenceAndMarque(Long agenceId, String marque);
 
     //26. Véhicules sans agence
     List<Vehicule> findByAgenceIsNull();
@@ -91,10 +92,9 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByAgenceIsNotNull();
 
     //28. Compter les véhicules d'une agence
-    long countByAgenceId(Long agenceId);
+    long countByAgence_IdAgence(Long agenceId);
 
     //29. Vérifier si une agence possède des véhicules
-    boolean existsByAgenceId(Long agenceId);
-    //il existe au moins un véhicule lié à cette agence
+    boolean existsByAgence_IdAgence(Long idAgence);    //il existe au moins un véhicule lié à cette agence
     //ou bien dans agenceRepository, boolean existsByIdAgenceAndVehiculesIsNotEmpty(Long idAgence);
 }

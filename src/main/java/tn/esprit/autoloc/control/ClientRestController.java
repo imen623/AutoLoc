@@ -49,7 +49,7 @@ public class ClientRestController {
     @Operation(description = "Ajouter Client avec ses reservations")
     @PostMapping("/add-client-reservations")
     public Client ajouterClierntReservation(@RequestBody Client c) {
-        return service.ajouterClierntReservation(c);
+        return service.ajouterClientReservation(c);
     }
     @Operation(description = "Recuperer Client par son nom, prenom et categorie vehicule")
     @GetMapping("/retrieve-client-by-nom-prenom-categorie/{n}/{p}/{cv}")

@@ -41,6 +41,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public Employe modifyEmployee(Employe employee) {
         return employeRepository.save(employee);
     }
+
     @Override
     public Employe affecterAgenceEmployee(Long idEmployee, Long idAgence) {
         //DONNEES 

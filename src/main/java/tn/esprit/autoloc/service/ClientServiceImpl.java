@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.domain.Reservation;
@@ -44,7 +45,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Client ajouterClierntReservation(Client c) {
+    public Client ajouterClientReservation(Client c) {
         clientRepo.save(c);
         for (Reservation r : c.getReservations()) {
             r.setClient(c);
@@ -59,4 +60,25 @@ public class ClientServiceImpl implements ClientService {
         return clientRepo.findByNomAndPrenomAndReservationsVehiculeCategorie(n, p, cv);
 
     }
+
+    @Override
+    @Transactional
+    public Client ajouterReservationClient(Client c) {
+        // DONNEES
+        List<Reservation> reservations = c.getReservations();
+        // Affectation
+        if (reservations != null) {
+            for (Reservation r : reservations) {
+                r.setClient(c);
+            }
+        }
+        // save
+        if (reservations != null) {
+            for (Reservation r : reservations) {
+                reservationRepository.save(r);
+            }
+        }
+        return clientRepo.save(c);
+    }
+
 }

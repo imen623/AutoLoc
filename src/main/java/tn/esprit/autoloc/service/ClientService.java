@@ -11,6 +11,7 @@ public interface ClientService {
     Client addClient(Client entity);
     void removeClient(Long id);
     Client modifyClient(Client entity);
-    Client ajouterClierntReservation(Client c);
+    Client ajouterClientReservation(Client c);
     List<Client> recupererPrenomNomEtCategorieVehicule(String n, String p, CategorieVehicule cv);
+    Client ajouterReservationClient(Client c);
 }

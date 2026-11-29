@@ -11,4 +11,6 @@ public interface ReservationService {
     void removeReservation(Long id);
     Reservation modifyReservation(Reservation entity);
     Reservation ajouterContratReservation(Reservation r);
+    void updateExpiredReservations();
+    void checkAndReleaseVehicles();
 }

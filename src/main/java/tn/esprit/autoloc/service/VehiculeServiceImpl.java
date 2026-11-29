@@ -33,10 +33,13 @@ public class VehiculeServiceImpl implements VehiculeService {
 
     @Override
     public Vehicule affecterEquipementVehicule(Long idVehicule, Long idEquipement) {
+        //donnees
         Vehicule vehicule = vehiculeRepository.findById(idVehicule).orElse(null);
         Equipement equipement = equipementRepository.findById(idEquipement).orElse(null);
         assert vehicule != null;
+        // Affectation
         vehicule.getEquipements().add(equipement);
+        //save
         return vehiculeRepository.save(vehicule);
 
     }
